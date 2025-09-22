@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Bug Reporting System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Bug Reporting Dashboard</h1>
+        <div>
+            <span id="user-info"></span>
+            <button id="logout-btn">Logout</button>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Bug Reporting Form -->
+        <div class="form-section">
+            <h2>Report a New Bug</h2>
+            <form id="bug-report-form">
+                <div class="form-group">
+                    <label for="bug-title">Title</label>
+                    <input type="text" id="bug-title" required>
+                </div>
+                <div class="form-group">
+                    <label for="bug-description">Description</label>
+                    <textarea id="bug-description" rows="4" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="bug-severity">Severity</label>
+                    <select id="bug-severity">
+                        <option value="Low">Low</option>
+                        <option value="Medium">Medium</option>
+                        <option value="High">High</option>
+                    </select>
+                </div>
+                <button type="submit">Submit Bug</button>
+            </form>
+             <div id="form-error" class="error"></div>
+        </div>
+
+        <!-- Search and Filter Section -->
+        <div class="filter-section">
+            <h2>Filter & Search Bugs</h2>
+            <div class="filters">
+                <div class="form-group">
+                    <label for="filter-status">Status</label>
+                    <select id="filter-status">
+                        <option value="">All</option>
+                        <option value="Open">Open</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Closed">Closed</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="filter-severity">Severity</label>
+                    <select id="filter-severity">
+                        <option value="">All</option>
+                        <option value="Low">Low</option>
+                        <option value="Medium">Medium</option>
+                        <option value="High">High</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="search-title">Search by Title</label>
+                    <input type="text" id="search-title" placeholder="Enter bug title...">
+                </div>
+            </div>
+        </div>
+
+        <!-- Bug List -->
+        <div class="bug-list-section">
+            <h2>Reported Bugs</h2>
+            <div id="bug-list">
+                <!-- Bugs will be dynamically inserted here -->
+            </div>
+        </div>
+    </div>
+    <script src="dashboard.js"></script>
+    <link rel="stylesheet" href="style.css">
+</body>
+</html>
